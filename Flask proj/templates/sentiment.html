@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis - NLP App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+        };
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-slate-100 font-sans text-slate-800 antialiased">
+
+    <!-- Top Header -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-20 transition-shadow duration-200 hover:shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="group flex items-center gap-2.5 focus:outline-none">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-sm transition-all duration-200 group-hover:scale-105 group-hover:bg-indigo-700 group-hover:shadow-indigo-200 group-hover:shadow-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-200 group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                    </svg>
+                </div>
+                <span class="text-lg font-bold tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors duration-200">NLP App</span>
+            </a>
+
+            <div class="flex items-center gap-3">
+                <div class="group flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-transparent hover:border-slate-200 hover:bg-slate-50 transition-all duration-200 cursor-default">
+                    <div class="relative w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center border border-indigo-200 transition-transform duration-200 group-hover:scale-105 group-hover:bg-indigo-600 group-hover:text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-white rounded-full"></span>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-800 group-hover:text-indigo-700 transition-colors duration-200">{{ username }}</span>
+                </div>
+                <div class="h-5 w-px bg-slate-200"></div>
+                <a href="/" class="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 active:scale-95 transition-all duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                    </svg>
+                    Sign out
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+        <!-- Sentiment Tool -->
+
+        {% if error %}
+            <div class="bg-red-50 border border-red-300 text-red-800 text-sm font-medium font-sans tracking-wide px-4 py-3 rounded-lg mb-6">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <section class="bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-100 p-6 sm:p-8">
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900 mb-1">Sentiment Analysis</h1>
+            <p class="text-sm text-slate-600 mb-5">Enter text below to analyze whether the tone is positive, negative, or neutral.</p>
+            <form action="/perform_sentiment" method="POST" class="space-y-4">
+                <textarea id="sentiment_text" name="sentiment_text" rows="5" required placeholder="e.g., This product exceeded my expectations! Works seamlessly." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-600 transition"></textarea>
+                <button type="submit" class="px-6 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700 active:scale-95 transition cursor-pointer">Analyze Sentiment</button>
+            </form>
+            {% if response %}
+            <div class="mt-6 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <h2 class="text-sm font-semibold text-emerald-900 mb-2">Sentiment Result</h2>
+                <div class="text-sm text-slate-800 space-y-1">{{ response }}</div>
+            </div>
+            {% endif %}
+        </section>
+    </main>
+
+</body>
+</html>
